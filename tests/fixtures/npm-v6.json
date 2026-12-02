@@ -1,0 +1,25 @@
+{
+  "advisories": {
+    "1751": {
+      "findings": [
+        {
+          "version": "1.0.0",
+          "paths": ["example-app>marked"]
+        }
+      ],
+      "id": 1751,
+      "title": "Regular Expression Denial of Service",
+      "module_name": "marked",
+      "severity": "moderate",
+      "url": "https://npmjs.com/advisories/1751",
+      "cwe": "CWE-400",
+      "cves": ["CVE-2022-21680"],
+      "recommendation": "Upgrade to version 4.0.10 or later",
+      "patched_versions": ">=4.0.10",
+      "vulnerable_versions": "<4.0.10"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {"info": 0, "low": 0, "moderate": 1, "high": 0, "critical": 0}
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.96.0",
+  "results": [
+    {
+      "check_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "path": "src/app.py",
+      "start": {"line": 18, "col": 5, "offset": 240},
+      "end": {"line": 18, "col": 64, "offset": 299},
+      "extra": {
+        "message": "Detected a formatted SQL query. Use parameterized queries.",
+        "metadata": {
+          "cwe": ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command"],
+          "confidence": "HIGH",
+          "likelihood": "HIGH",
+          "impact": "HIGH",
+          "category": "security"
+        },
+        "severity": "ERROR",
+        "lines": "cursor.execute(f\"SELECT * FROM users WHERE name = '{name}'\")"
+      }
+    },
+    {
+      "check_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "path": "tests/test_app.py",
+      "start": {"line": 9, "col": 5, "offset": 80},
+      "end": {"line": 9, "col": 34, "offset": 109},
+      "extra": {
+        "message": "Detected a formatted SQL query. Use parameterized queries.",
+        "metadata": {
+          "cwe": ["CWE-89: Improper Neutralization of Special Elements used in an SQL Command"],
+          "confidence": "LOW",
+          "likelihood": "LOW",
+          "impact": "MEDIUM",
+          "category": "security"
+        },
+        "severity": "ERROR",
+        "lines": "cursor.execute(f\"SELECT 1\")"
+      }
+    }
+  ],
+  "errors": [],
+  "paths": {"scanned": ["src/app.py", "tests/test_app.py"]}
+}

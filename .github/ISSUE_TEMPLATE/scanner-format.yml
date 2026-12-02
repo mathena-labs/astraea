@@ -1,0 +1,39 @@
+name: Scanner format
+description: Propose a report format Astraea should ingest.
+title: "format: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Parsers live in `astraea/ingest/`. SARIF already covers many tools. Use a fake secret in every sample. A new format needs a fixture test that proves the secret does not appear in any report.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and format
+      description: For example "Trivy JSON" or "Bandit SARIF".
+      placeholder: Trivy JSON
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Redacted sample
+      description: The smallest report that shows one finding. Fake tokens only.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: fields
+    attributes:
+      label: Fields that matter
+      description: Which keys carry the rule, the severity, the path, and any secret.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything easy to get wrong
+      description: Severity names, multiple findings per package, secrets inside messages.
+    validations:
+      required: false

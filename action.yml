@@ -1,0 +1,76 @@
+name: Astraea
+description: >
+  Triage SARIF, Gitleaks, Semgrep, and npm audit output. Dedupe, rank, and
+  explain findings. Secrets are redacted. The model step is off unless you
+  pass explain: true.
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: Scanner report file or directory.
+    required: false
+    default: "."
+  fail-on:
+    description: "Exit 2 at this post-triage severity or above: critical, high, medium, low, info, or none."
+    required: false
+    default: high
+  format:
+    description: "Output format written to the job log: pretty, json, markdown, or sarif."
+    required: false
+    default: pretty
+  sarif-file:
+    description: Also write SARIF to this path. Leave empty to skip the file.
+    required: false
+    default: astraea.sarif
+  markdown-file:
+    description: Also write Markdown to this path. Leave empty to skip the file.
+    required: false
+    default: ""
+  explain:
+    description: "Set to true to call an OpenAI-compatible model. Provide ASTRAEA_API_KEY or a local ASTRAEA_BASE_URL."
+    required: false
+    default: "false"
+  base-url:
+    description: Optional OpenAI-compatible base URL.
+    required: false
+    default: ""
+  model:
+    description: Optional model name.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: "3.11"
+
+    - name: Install Astraea
+      shell: bash
+      run: python -m pip install "${{ github.action_path }}"
+
+    - name: Triage scanner output
+      shell: bash
+      run: |
+        set -euo pipefail
+        args=(triage "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}" --format "${{ inputs.format }}" --no-write)
+        if [ "${{ inputs.explain }}" = "true" ]; then
+          args+=(--explain)
+        fi
+        if [ -n "${{ inputs.base-url }}" ]; then
+          args+=(--base-url "${{ inputs.base-url }}")
+        fi
+        if [ -n "${{ inputs.model }}" ]; then
+          args+=(--model "${{ inputs.model }}")
+        fi
+        if [ -n "${{ inputs.sarif-file }}" ]; then
+          args+=(--sarif "${{ inputs.sarif-file }}")
+        fi
+        if [ -n "${{ inputs.markdown-file }}" ]; then
+          args+=(--markdown "${{ inputs.markdown-file }}")
+        fi
+        astraea "${args[@]}"
