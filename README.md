@@ -1,4 +1,4 @@
-![Astraea banner: gold scales beside the word Astraea](docs/assets/astraea-banner.png)
+![Astraea banner: the word Astraea beside golden scales and a wireframe figure](docs/assets/astraea-banner.png)
 
 # Astraea
 
