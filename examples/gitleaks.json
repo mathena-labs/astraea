@@ -1,0 +1,38 @@
+[
+  {
+    "Description": "GitHub personal access token",
+    "StartLine": 4,
+    "EndLine": 4,
+    "StartColumn": 11,
+    "EndColumn": 51,
+    "Match": "token = \"ghp_0123456789abcdefghijklmnopqrstuvwxyz\"",
+    "Secret": "ghp_0123456789abcdefghijklmnopqrstuvwxyz",
+    "File": "src/billing/client.py",
+    "RuleID": "github-pat",
+    "Fingerprint": "src/billing/client.py:github-pat:4"
+  },
+  {
+    "Description": "AWS access key",
+    "StartLine": 1,
+    "EndLine": 1,
+    "StartColumn": 1,
+    "EndColumn": 40,
+    "Match": "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE",
+    "Secret": "AKIAIOSFODNN7EXAMPLE",
+    "File": "docs/sample.env",
+    "RuleID": "aws-access-token",
+    "Fingerprint": "docs/sample.env:aws-access-token:1"
+  },
+  {
+    "Description": "Detected a Generic API Key",
+    "StartLine": 2,
+    "EndLine": 2,
+    "StartColumn": 1,
+    "EndColumn": 32,
+    "Match": "api_key = \"your-api-key-here\"",
+    "Secret": "your-api-key-here",
+    "File": "tests/fixtures/config.py",
+    "RuleID": "generic-api-key",
+    "Fingerprint": "tests/fixtures/config.py:generic-api-key:2"
+  }
+]

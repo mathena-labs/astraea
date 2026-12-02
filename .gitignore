@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Astraea writes these next to the working directory when a scan is not --no-write.
+/astraea-report.md
+/astraea.sarif
+/astraea.json

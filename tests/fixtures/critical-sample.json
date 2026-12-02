@@ -1,0 +1,11 @@
+[
+  {
+    "Description": "Private key",
+    "StartLine": 1,
+    "EndLine": 3,
+    "Match": "-----BEGIN PRIVATE KEY-----\nplaceholder-not-a-real-key\n-----END PRIVATE KEY-----",
+    "Secret": "-----BEGIN PRIVATE KEY-----\nplaceholder-not-a-real-key\n-----END PRIVATE KEY-----",
+    "File": "docs/example.pem",
+    "RuleID": "private-key"
+  }
+]

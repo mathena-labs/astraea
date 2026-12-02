@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: python -m ruff check astraea tests
+      - name: Test
+        run: python -m pytest
+      - name: Triage the examples
+        run: |
+          set +e
+          astraea triage examples --no-write > /tmp/astraea-examples.txt
+          code=$?
+          set -e
+          cat /tmp/astraea-examples.txt
+          test "$code" -eq 2
+          grep -q formatted-sql-query /tmp/astraea-examples.txt
+          grep -q "Secrets redacted" /tmp/astraea-examples.txt
+          if grep -q "ghp_0123456789abcdefghijklmnopqrstuvwxyz" /tmp/astraea-examples.txt; then
+            echo "example token leaked into the report"
+            exit 1
+          fi
+          if grep -q "AKIAIOSFODNN7EXAMPLE" /tmp/astraea-examples.txt; then
+            echo "example AWS key leaked into the report"
+            exit 1
+          fi
+          astraea triage examples/clean-semgrep.json --no-write > /tmp/astraea-clean.txt
+          test "$?" -eq 0

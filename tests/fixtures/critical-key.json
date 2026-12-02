@@ -1,0 +1,11 @@
+[
+  {
+    "Description": "Private key",
+    "StartLine": 1,
+    "EndLine": 3,
+    "Match": "-----BEGIN PRIVATE KEY-----\nQUFBQUFBQUFBQUFBQUFBQQ==\n-----END PRIVATE KEY-----",
+    "Secret": "-----BEGIN PRIVATE KEY-----\nQUFBQUFBQUFBQUFBQUFBQQ==\n-----END PRIVATE KEY-----",
+    "File": "src/keys.py",
+    "RuleID": "private-key"
+  }
+]
